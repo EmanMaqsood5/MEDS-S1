@@ -1,0 +1,6 @@
+`verilator_config
+// ---- T-04 fabric: signal-specific lint waivers (no file-wide waivers) ----
+
+// meds_s1_axi4_b_ch: the last beat is found by counting AWLEN+1 beats, which
+// AXI makes authoritative; WLAST is redundant with that count.
+lint_off -rule UNUSEDSIGNAL -file "*meds_s1_axi4_b_ch.sv" -match "*'w_captured_last_i'*"
